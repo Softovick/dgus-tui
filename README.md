@@ -11,7 +11,7 @@ or build a project.
 
 ![dgus-tui editor](docs/screenshots/editor.png)
 
-The header shows the editor version and the open project. Current version: **0.1.0**
+The header shows the editor version and the open project. Current version: **0.1.1**
 (`dgus-tui --version`).
 
 ## Install and run

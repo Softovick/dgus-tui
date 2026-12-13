@@ -19,6 +19,25 @@ type Document struct {
 	Root map[string]any
 }
 
+// New returns a minimal editable project. It is not written until Save.
+func New(path string) *Document {
+	return &Document{
+		Path: path,
+		Root: map[string]any{
+			"project": map[string]any{
+				"name":           "untitled",
+				"version":        1,
+				"screen":         map[string]any{"width": 480, "height": 320},
+				"direction":      0,
+				"background_icl": 32,
+			},
+			"pages": []any{
+				map[string]any{"id": 0, "display": []any{}, "touch": []any{}},
+			},
+		},
+	}
+}
+
 // Load reads path into a Document.
 func Load(path string) (*Document, error) {
 	blob, err := os.ReadFile(path)

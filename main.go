@@ -11,7 +11,7 @@ import (
 	"github.com/softovick/dgus-tui/internal/doc"
 )
 
-var version = "0.1.0"
+var version = "0.1.1"
 
 const usage = `dgus-tui — terminal editor for DWIN DGUS II project YAML.
 
@@ -19,8 +19,8 @@ Usage:
   dgus-tui [--project PATH] [--emulator]
 
 Options:
-  --project PATH   project.yaml to open (default: ../dwin-go/demo/project.yaml
-                   or demo/project.yaml when present)
+  --project PATH   project.yaml to open (default: a sibling demo when present,
+                   otherwise a new in-memory project.yaml)
   --emulator       use the in-memory FakeDisplay instead of a serial port
   -V, --version    print the version
   -h, --help       show this help
@@ -48,15 +48,18 @@ func main() {
 	if path == "" {
 		path = defaultProject()
 	}
-	if path == "" {
-		fmt.Fprintln(os.Stderr, "dgus-tui: no project found; pass --project PATH")
-		os.Exit(2)
-	}
 
-	document, err := doc.Load(path)
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "dgus-tui: %v\n", err)
-		os.Exit(1)
+	var document *doc.Document
+	if path == "" {
+		path = "project.yaml"
+		document = doc.New(path)
+	} else {
+		var err error
+		document, err = doc.Load(path)
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "dgus-tui: %v\n", err)
+			os.Exit(1)
+		}
 	}
 	if abs, err := filepath.Abs(path); err == nil {
 		path = abs
